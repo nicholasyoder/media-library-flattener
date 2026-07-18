@@ -1,4 +1,4 @@
-# jellyfin-library-flattener
+# media-library-flattener
 
 Two small bash scripts for hard-linking a nested media library into a single
 flat directory, so Jellyfin (or anything else) can be pointed at one folder
