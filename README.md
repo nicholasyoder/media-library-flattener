@@ -1,6 +1,6 @@
 # media-library-flattener
 
-Two small bash scripts for hard-linking a nested media library into a single
+Small bash scripts for hard-linking a nested media library into a single
 flat directory, so Jellyfin (or anything else) can be pointed at one folder
 instead of a deep tree. Because they use hard links, no extra disk space is
 used and the flat copies stay in sync with the source files' contents.
@@ -49,6 +49,20 @@ of being deleted.
 
 - `-n` dry run - print what would happen without touching the filesystem
 - `-v` verbose - log every file that gets removed or kept
+
+## fix-ext-junk.sh
+
+Strips extra characters that appear after a known media file extension
+(e.g. `movie.mp4?dl=1`, `show.mkv~`, `clip.mp4.part`). Renames files
+in-place; if a clean target already exists, the file is skipped and a
+warning is printed.
+
+```
+./fix-ext-junk.sh [-n] [-v] <dir>
+```
+
+- `-n` dry run - print what would happen without touching the filesystem
+- `-v` verbose - log every file that gets renamed or skipped
 
 ## Typical workflow
 
