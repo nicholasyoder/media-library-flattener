@@ -19,8 +19,6 @@ EXTENSIONS=(
   srt sub idx ass vtt
 )
 
-SEPARATOR=" - "
-
 DRY_RUN=0
 VERBOSE=0
 
@@ -90,7 +88,7 @@ collision_count=0
 
 while IFS= read -r -d '' file; do
   rel_path=${file#"$SOURCE_DIR"/}
-  flat_name=${rel_path//\//$SEPARATOR}
+  flat_name=$(basename -- "$file")
   target="$OUTPUT_DIR/$flat_name"
 
   if [ -e "$target" ]; then
@@ -99,7 +97,7 @@ while IFS= read -r -d '' file; do
       [ "$VERBOSE" -eq 1 ] && echo "skip (already linked): $flat_name"
     else
       collision_count=$((collision_count + 1))
-      echo "warning: name collision, leaving existing target untouched: $flat_name" >&2
+      echo "warning: name collision, skipping: $rel_path (conflicts with existing $flat_name)" >&2
     fi
     continue
   fi
